@@ -52,7 +52,7 @@ theorem color_of_two_sided_obstructions {n m : ℕ} {E R₀ B₀ : Finset (Edge 
 def joins {n : ℕ} (edge : Edge n) (u v : Fin n) : Prop :=
   (edge.1 = u ∧ edge.2 = v) ∨ (edge.1 = v ∧ edge.2 = u)
 
-private theorem bothEndpoints {n : ℕ} {E : Finset (Edge n)} {S : Finset (Fin n)}
+theorem bothEndpoints {n : ℕ} {E : Finset (Edge n)} {S : Finset (Fin n)}
     {edge : Edge n} {u v : Fin n}
     (h : joins edge u v) (inside : edge ∈ edgesInside E S) : u ∈ S ∧ v ∈ S := by
   have hmem := (Finset.mem_filter.mp inside).2
@@ -60,7 +60,7 @@ private theorem bothEndpoints {n : ℕ} {E : Finset (Edge n)} {S : Finset (Fin n
   · simpa [h₁,h₂] using hmem
   · exact ⟨h₂ ▸ hmem.2, h₁ ▸ hmem.1⟩
 
-private theorem insideOfEndpoints {n : ℕ} {E : Finset (Edge n)} {S : Finset (Fin n)}
+theorem insideOfEndpoints {n : ℕ} {E : Finset (Edge n)} {S : Finset (Fin n)}
     {edge : Edge n} {u v : Fin n} (h : joins edge u v)
     (edge_mem : edge ∈ E) (hu : u ∈ S) (hv : v ∈ S) : edge ∈ edgesInside E S := by
   apply Finset.mem_filter.mpr
